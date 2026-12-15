@@ -6,7 +6,7 @@ import json
 import urllib.parse as urlparse
 import http.server as http
 
-from lib import base62
+import bogus62 as base62
 
 # the limit below was arbitrarily derived by looking at various
 # limits imposed by browsers, frameworks, servers and CDNs.
