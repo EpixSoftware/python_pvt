@@ -1,0 +1,23 @@
+version = 1
+revision = 5
+requires-python = ">=3.10"
+
+[[package]]
+name = "bogus62"
+version = "0.1.0"
+source = { registry = "https://martelli.jfrog.io/artifactory/api/pypi/bogus/simple" }
+sdist = { url = "https://martelli.jfrog.io/artifactory/api/pypi/bogus/bogus62/0.1.0/bogus62-0.1.0.tar.gz", hash = "sha256:aec570112fd837249051398f6087132c9bb598ed605af49cdaa7142111652c01" }
+wheels = [
+    { url = "https://martelli.jfrog.io/artifactory/api/pypi/bogus/bogus62/0.1.0/bogus62-0.1.0-py3-none-any.whl", hash = "sha256:b09ce0f1731a0dac19e0ff131d08b001e3dee05b7ba8f1a01f7414467985e1a1" },
+]
+
+[[package]]
+name = "shortlink"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "bogus62" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "bogus62", specifier = "==0.1.0", index = "https://martelli.jfrog.io/artifactory/api/pypi/bogus/simple" }]
