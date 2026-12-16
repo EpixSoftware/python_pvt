@@ -3,6 +3,7 @@
 
 import json
 import unittest
+import unittest.mock
 from io import BytesIO as IO
 
 from service import handler_factory
@@ -114,6 +115,33 @@ class TestUrlShorteningHandler(unittest.TestCase):
         whandler = WrapperHandler(MockRequest(), ("0.0.0.0", 8080), None)
         output = whandler.wfile.getvalue().decode("UTF-8")
         self.assertTrue("411 Length required" in output)
+
+    def test_encoder_color(self):
+        """ The color field reaches bogus62.encode_color (Pillow ImageColor)
+        """
+        class MockRequest():  # pylint: disable=too-few-public-methods
+            """ Mock HTTP request
+            """
+            # pylint: disable=unused-argument,no-self-use
+            def makefile(self, *args, **kwargs):
+                """ Fake request injection
+                """
+                json_content = json.dumps({"url": FAKE_URL, "color": "red"})
+                return IO(
+                    (
+                        "POST /encode HTTP/1.1\n" +
+                        f"Content-length: {len(json_content)}\n\n" +
+                        json_content
+                    ).encode("UTF-8"))
+
+        with unittest.mock.patch("PIL.ImageColor.getrgb",
+                                 wraps=handler_factory.base62.ImageColor.getrgb
+                                 ) as getrgb:
+            whandler = WrapperHandler(MockRequest(), ("0.0.0.0", 8080), None)
+        self.assertEqual(getrgb.call_args_list[0], unittest.mock.call("red"))
+        output = whandler.wfile.getvalue().decode("UTF-8")
+        json_output = json.loads(output.split("\n")[-1])
+        self.assertTrue(json_output["url"].startswith("http://bogus.com/40KuMk"))
 
     def test_broken_json_request(self):
         """ Test invalid JSON input.

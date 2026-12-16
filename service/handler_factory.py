@@ -70,6 +70,13 @@ class AbstractUrlShorterHandler(http.BaseHTTPRequestHandler,
             return
 
         key = base62.encode(url)
+        # optional color tag, e.g. {"url": "...", "color": "#ff0000"}
+        if (color := json_content.get("color")) is not None:
+            try:
+                key += base62.encode_color(color)
+            except (ValueError, AttributeError, TypeError):
+                self.ret_code(400, "Bad request")
+                return
         MAP[key] = url
         link = urlparse.urljoin(self.base_url, key)
         self.ret_json(link)

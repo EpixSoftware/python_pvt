@@ -4,15 +4,15 @@ requires-python = "==3.9.*"
 
 [[package]]
 name = "bogus62"
-version = "0.2.0"
+version = "0.3.0"
 source = { registry = "https://martelli.jfrog.io/artifactory/api/pypi/bogus/simple" }
 dependencies = [
     { name = "pillow" },
     { name = "requests" },
 ]
-sdist = { url = "https://martelli.jfrog.io/artifactory/api/pypi/bogus/bogus62/0.2.0/bogus62-0.2.0.tar.gz", hash = "sha256:ad560077de01dc73f37350f4343c876cb3922cba2bc97bde676f8755015b656a" }
+sdist = { url = "https://martelli.jfrog.io/artifactory/api/pypi/bogus/bogus62/0.3.0/bogus62-0.3.0.tar.gz", hash = "sha256:8e8cd9a15185d08d7b85788dd6bae4f85b814920e91b50d18ddeb3363ee60a16" }
 wheels = [
-    { url = "https://martelli.jfrog.io/artifactory/api/pypi/bogus/bogus62/0.2.0/bogus62-0.2.0-py3-none-any.whl", hash = "sha256:01f58e36808321cecde63d0390531b257ac1847e63cced98e6047dcda328db57" },
+    { url = "https://martelli.jfrog.io/artifactory/api/pypi/bogus/bogus62/0.3.0/bogus62-0.3.0-py3-none-any.whl", hash = "sha256:61a2ab7433249d10baa0e7e1a11fb0c819544e183c9655107e6d17a9fb144d53" },
 ]
 
 [[package]]
@@ -112,7 +112,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "bogus62", specifier = ">=0.2.0", index = "https://martelli.jfrog.io/artifactory/api/pypi/bogus/simple" }]
+requires-dist = [{ name = "bogus62", specifier = ">=0.3.0", index = "https://martelli.jfrog.io/artifactory/api/pypi/bogus/simple" }]
 
 [[package]]
 name = "urllib3"
